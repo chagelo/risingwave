@@ -52,6 +52,9 @@ impl BatchTopN {
             self.core.limit_attr.with_ties(),
         );
         let new_offset = 0;
+        // Scan nodes can expose equivalent provided orders after trimming equality-constrained
+        // prefixes, e.g. index (a, b DESC) with predicate a = 1 provides [b DESC] as well.
+        // Check all provided orders here so TopN-on-index can still collapse to Limit.
         let partial_input: PlanRef = if input.orders().iter().any(|o| o.satisfies(&self.core.order))
             && !self.core.limit_attr.with_ties()
         {
@@ -66,6 +69,7 @@ impl BatchTopN {
         };
 
         let exchange_order = if self.core.limit_attr.with_ties() {
+            // Ties may cross partition boundaries, so the global phase must keep BatchTopN.
             Order::any()
         } else {
             self.core.order.clone()

@@ -272,6 +272,8 @@ impl LogicalScan {
         if self
             .required_col_idx()
             .iter()
+            // Coverage must include predicate-only columns as well. They may be projected away
+            // later, but they are still needed while proving order and applying the scan.
             .all(|x| p2s_mapping.contains_key(x))
         {
             let index_scan = self.core.to_index_scan(

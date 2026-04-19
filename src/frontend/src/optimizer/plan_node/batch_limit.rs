@@ -40,6 +40,8 @@ impl BatchLimit {
         let base = PlanBase::new_batch_with_core_and_orders(
             &core,
             core.input.distribution().clone(),
+            // Preserve the child's provided orders so a TopN rewritten to Limit keeps the same
+            // order proof for later enforcement.
             core.input.orders(),
         );
         BatchLimit { base, core }

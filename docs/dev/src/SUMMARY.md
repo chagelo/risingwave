@@ -48,6 +48,7 @@
 - [Meta Service](./design/meta-service.md)
 - [Data Model and Encoding](./design/data-model-and-encoding.md)
 - [Batch Local Execution Mode](./design/batch-local-execution-mode.md)
+- [TopN on Index Walkthrough](./design/topn-on-index-walkthrough.md)
 - [Consistent Hash](./design/consistent-hash.md)
 - [Keys](./design/keys.md)
 <!--
